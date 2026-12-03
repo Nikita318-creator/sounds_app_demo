@@ -12,7 +12,7 @@
     letterEnable2: 2500,    // и 2-я кнопка включается
     afterSecond: 2000,      // после 2-й кнопки: поток / мини-игра
     flowReleaseReset: 2000, // отпустили палец — через 2 сек видео в начало
-    wordsHand3: 1000, wordsEnable3: 1500, wordsWord3: 1500, wordsNext: 3000, wordsFinish: 3000
+    wordsHand3: 1000, wordsEnable3: 1500, wordsWord3: 1500, wordsNext: 5000, wordsFinish: 5000
   };
   const FLOW_DONE = 0.8;    // порог завершения потока
 
