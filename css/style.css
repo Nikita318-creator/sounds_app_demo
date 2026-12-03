@@ -273,3 +273,10 @@
 }
 .paywall__cta:active { scale: .98; }
 .paywall__skip { display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 15px; font-weight: 600; color: var(--indigo); }
+.paywall__note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #3a3a3c;
+}

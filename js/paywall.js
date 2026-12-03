@@ -40,10 +40,14 @@
             ${FEATURES.map(([ico, txt]) => `<li><i>${ico}</i><div>${txt}</div></li>`).join('')}
           </ul>
         </div>
-        <div class="paywall__price">
+      <div class="paywall__price">
           <small>Полная версия приложения</small>
           <strong>${P.price}</strong>
           <span>${P.priceEquivalents.join(' · ')}</span>
+          <p class="paywall__note">
+            Разовый платёж за пожизненный доступ.<br>
+            Без скрытых списаний и автопродления.
+          </p>
         </div>
       </div>
       <footer class="paywall__foot">
