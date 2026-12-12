@@ -24,8 +24,8 @@ const CONFIG = {
   DEMO: true,
   FREE_LETTERS: ['А', 'У'],
   PAYWALL: {
-    price: '4.99 BYN',
-    priceEquivalents: ['~ 135 RUB', '~ 1.65 USD'],
+    price: '23 BYN',
+    priceEquivalents: [],
     checkoutUrl: 'https://checkout.paypro.by/v2/confirm_order/prd_ec5e8863e52ec880/227'
   }
 };
