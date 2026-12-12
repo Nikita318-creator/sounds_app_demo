@@ -4,7 +4,96 @@
    ===================================================================== */
 
 (() => {
+  const INSTALL_WARN = 'Надёжнее всего добавлять на экран «Домой» через браузер Safari или Chrome. Если вы открыли ссылку внутри мессенджера или соцсети, нажмите «⋯» или «⋮» → «Открыть в браузере» (Safari / Chrome). Потом добавьте на главный экран по инструкции ниже:';
 
+  // Обновляем <link rel="stylesheet"> без ручной правки index.html, чтобы свежее оформление подтянулось
+  document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+    try {
+      const url = new URL(link.href, location.href);
+      url.searchParams.set('v', '11');
+      link.href = url.toString();
+    } catch (e) {}
+  });
+
+  /* ---------- Окно «Добавь на главный экран» (показывается при КАЖДОМ запуске из браузера) ---------- */
+  const Install = (() => {
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    let deferred = null, node = null;
+
+    const isStandalone = () =>
+      ['standalone', 'fullscreen', 'minimal-ui'].some(m => window.matchMedia(`(display-mode: ${m})`).matches) ||
+      navigator.standalone === true;
+
+    // Android/Chrome сам предлагает установку — ловим событие, чтобы дать кнопку «Установить сейчас»
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; syncGo(); });
+    addEventListener('appinstalled', () => close());
+
+    const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+
+    function syncGo() {
+      if (!node) return;
+      $('.install__go', node).hidden = !deferred;
+    }
+
+    function open() {
+      if (node || isStandalone()) return;
+      node = document.createElement('div');
+      node.className = 'install';
+      node.setAttribute('role', 'dialog');
+      node.setAttribute('aria-modal', 'true');
+      node.innerHTML = `
+        <div class="install__sheet">
+          <div class="install__head">
+            <img class="install__icon" alt="" draggable="false">
+            <h2 class="install__title">Добавьте приложение на главный экран</h2>
+          </div>
+          <p class="install__lead">Тогда оно будет открываться сразу на весь экран, как обычное приложение, а иконка всегда будет под рукой. Это бесплатно и займёт полминуты.</p>
+          <span class="install__or">или</span>
+          <button class="install__later">Продолжить в браузере</button>
+          <p class="install__warn">${INSTALL_WARN}</p>
+          <div class="install__tabs">
+            <button class="install__tab" data-tab="ios">iPhone / iPad</button>
+            <button class="install__tab" data-tab="android">Android</button>
+          </div>
+          <ol class="install__steps" data-steps="ios">
+            <li>Нажмите кнопку <b>«Поделиться»</b> ${SHARE} — в Safari на iPhone она внизу экрана, на iPad — вверху.</li>
+            <li>Пролистайте меню вниз и выберите <b>«На экран “Домой”»</b>.</li>
+            <li>Нажмите <b>«Добавить»</b>. Иконка появится на главном экране — запускайте приложение оттуда.</li>
+          </ol>
+          <ol class="install__steps" data-steps="android" hidden>
+            <li>Нажмите меню <b>⋮</b> (три точки) в правом верхнем углу браузера Chrome.</li>
+            <li>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</li>
+            <li>Подтвердите. Иконка появится на главном экране — запускайте приложение оттуда.</li>
+          </ol>
+          <button class="install__go" hidden>Установить сейчас</button>
+        </div>`;
+      setImg($('.install__icon', node), 'Gemini_Generated_Image_x0p916x0p916x0p9-1024');
+
+      const tabs = node.querySelectorAll('.install__tab');
+      const pick = which => {
+        tabs.forEach(t => t.classList.toggle('is-on', t.dataset.tab === which));
+        node.querySelectorAll('.install__steps').forEach(o => { o.hidden = o.dataset.steps !== which; });
+      };
+      tabs.forEach(t => t.addEventListener('click', () => pick(t.dataset.tab)));
+      pick(isAndroid ? 'android' : 'ios');
+
+      $('.install__later', node).addEventListener('click', close);
+      $('.install__go', node).addEventListener('click', async () => {
+        if (!deferred) return;
+        deferred.prompt();
+        try { await deferred.userChoice; } catch (e) {}
+        deferred = null;
+        close();
+      });
+      document.body.appendChild(node);
+      syncGo();
+    }
+
+    function close() { if (node) { node.remove(); node = null; } }
+
+    return { open, close, isStandalone };
+  })();
 
   /* ---------- Главный экран ---------- */
   const V_GRAD = ['255,102,153|255,153,204', '230,77,230|255,128,255', '255,128,77|255,179,128', '255,77,128|255,128,179'];
@@ -35,6 +124,7 @@
     el.innerHTML = `
       ${STARS.map(([x, y, s], i) => `<span class="deco-star" style="left:${x * 100}%;top:${y * 100}%;font-size:${s}px;animation-delay:${(i * 0.35).toFixed(2)}s">★</span>`).join('')}
       <header class="alpha__bar">
+        <button class="install-pill" data-install hidden>📲 На главный экран</button>
         <button class="btn-games" data-games>${ICON.game}<span>Мини-игры</span></button>
       </header>
       <div class="alpha__scroll">
@@ -43,6 +133,9 @@
       </div>
       <footer class="alpha__foot"><button class="about-link" data-about>О методике</button></footer>`;
 
+    const pill = $('[data-install]', el);
+    pill.hidden = Install.isStandalone();
+    pill.addEventListener('click', () => Install.open());
     $('[data-games]', el).addEventListener('click', () => Router.go('games'));
     $('[data-about]', el).addEventListener('click', () => Router.go('about'));
     el.addEventListener('click', e => {
@@ -97,5 +190,8 @@
 
   /* ---------- Старт ---------- */
   Router.start('alphabet');
+
+  // Из браузера (не с иконки) — показываем инструкцию при каждом запуске. ?noinstall в адресе — отключить на время разработки.
+  if (!/[?&]noinstall\b/.test(location.search)) Install.open();
 
 })();

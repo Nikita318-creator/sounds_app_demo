@@ -280,3 +280,63 @@
   font-weight: 600;
   color: #3a3a3c;
 }
+/* ====================== ОКНО «ДОБАВЬ НА ГЛАВНЫЙ ЭКРАН» ====================== */
+.install-pill {
+  display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 20px;
+  background: #fff; color: var(--indigo); font-size: 14px; font-weight: 700; border: 2px solid rgba(88, 86, 214, .25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+.install-pill[hidden] { display: none; }
+.install-pill:active { scale: .96; }
+
+.install { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 20, 50, .55); animation: screenIn .25s; }
+.install__sheet {
+  width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; background: #fff; border-radius: 28px 28px 0 0;
+  padding: 22px 22px calc(var(--sab) + 22px); box-shadow: 0 -10px 40px rgba(0, 0, 0, .3);
+  animation: sheetUp .35s cubic-bezier(.3, 1.2, .5, 1);
+  -webkit-user-select: text; user-select: text;
+}
+.install__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.install__icon { width: 64px; height: 64px; border-radius: 15px; object-fit: cover; flex: none; box-shadow: 0 3px 10px rgba(0, 0, 0, .25); background: #e5e5ea; }
+.install__title { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.2; color: #1c1c1e; }
+.install__lead { margin: 0 0 12px; font-size: 16px; line-height: 1.4; color: #3a3a3c; }
+.install__warn {
+  margin: 0 0 12px; padding: 12px 14px; border-radius: 14px;
+  background: #fff3b0; color: #5c4300; border: 1px solid rgba(255, 204, 0, .65);
+  font-size: 14px; line-height: 1.4; font-weight: 600;
+}
+.install__warn[hidden] { display: none; }
+.install__later {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 48px; margin-bottom: 14px; padding: 11px 18px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, .12);
+  border: 1px solid rgba(0, 122, 255, .24);
+  color: var(--blue); font-size: 16px; font-weight: 700; line-height: 1.2;
+  transition: transform .12s ease, background-color .15s ease;
+}
+.install__later:active { transform: scale(.98); background: rgba(0, 122, 255, .2); }
+.install__tabs { display: flex; gap: 6px; padding: 4px; margin-bottom: 14px; border-radius: 14px; background: #f2f2f7; }
+.install__tab { flex: 1; height: 38px; border-radius: 11px; font-size: 15px; font-weight: 700; color: #6e6e73; }
+.install__tab.is-on { background: #fff; color: var(--indigo); box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+.install__steps { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: s; }
+.install__steps[hidden] { display: none; }
+.install__steps li { position: relative; padding: 4px 0 12px 44px; font-size: 16px; line-height: 1.4; color: #1c1c1e; counter-increment: s; }
+.install__steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; font-weight: 800; display: grid; place-items: center;
+}
+.install__steps svg { width: 22px; height: 22px; vertical-align: -5px; color: var(--blue); }
+.install__steps b { font-weight: 800; }
+.install__go { width: 100%; height: 52px; margin-bottom: 8px; border-radius: 16px; background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; font-size: 17px; font-weight: 800; }
+.install__go[hidden] { display: none; }
+.install__or {
+  display: block;
+  text-align: center;
+  margin: 4px 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #6e6e73;
+}
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
