@@ -6,6 +6,9 @@
 (() => {
   const INSTALL_WARN = 'Надёжнее всего добавлять на экран «Домой» через браузер Safari или Chrome. Если вы открыли ссылку внутри мессенджера или соцсети, нажмите «⋯» или «⋮» → «Открыть в браузере» (Safari / Chrome). Потом добавьте на главный экран по инструкции ниже:';
 
+  const COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const CHECK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
   // Обновляем <link rel="stylesheet"> без ручной правки index.html, чтобы свежее оформление подтянулось
   document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
     try {
@@ -15,11 +18,60 @@
     } catch (e) {}
   });
 
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  function bindCopyButtons(root, timers, isClosed) {
+    root.addEventListener('click', e => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (!copyBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const val = copyBtn.dataset.copy;
+      const isIconBtn = copyBtn.dataset.copyMode === 'icon';
+      const prevText = copyBtn.dataset.origText || copyBtn.innerHTML;
+      copyBtn.dataset.origText = prevText;
+      copyText(val).then(ok => {
+        if (!ok || (isClosed && isClosed())) return;
+        if (isIconBtn) {
+          copyBtn.innerHTML = CHECK_ICON;
+        } else {
+          copyBtn.textContent = 'Скопировано';
+        }
+        copyBtn.classList.add('is-copied');
+        const id = setTimeout(() => {
+          timers.delete(id);
+          copyBtn.innerHTML = prevText;
+          copyBtn.classList.remove('is-copied');
+        }, 1500);
+        timers.add(id);
+      });
+    });
+  }
+
   /* ---------- Окно «Добавь на главный экран» (показывается при КАЖДОМ запуске из браузера) ---------- */
   const Install = (() => {
     const ua = navigator.userAgent || '';
     const isAndroid = /Android/i.test(ua);
-    let deferred = null, node = null;
+    let deferred = null, node = null, timers = new Set();
 
     const isStandalone = () =>
       ['standalone', 'fullscreen', 'minimal-ui'].some(m => window.matchMedia(`(display-mode: ${m})`).matches) ||
@@ -38,6 +90,7 @@
 
     function open() {
       if (node || isStandalone()) return;
+      const appUrl = location.href;
       node = document.createElement('div');
       node.className = 'install';
       node.setAttribute('role', 'dialog');
@@ -49,6 +102,14 @@
             <h2 class="install__title">Добавьте приложение на главный экран</h2>
           </div>
           <p class="install__lead">Тогда оно будет открываться сразу на весь экран, как обычное приложение, а иконка всегда будет под рукой. Это бесплатно и займёт полминуты.</p>
+          <div class="install__save">
+            <p class="install__save-title">Чтобы не потерять доступ к оплаченному приложению</p>
+            <p class="install__save-text">Добавьте веб-приложение на главный экран или скопируйте ссылку и сохраните в заметки, чтобы всегда легко вернуться к занятиям.</p>
+            <div class="install__link-box">
+              <div class="install__link-url">${appUrl}</div>
+              <button type="button" class="install__copy-btn" data-copy="${appUrl}">Скопировать ссылку</button>
+            </div>
+          </div>
           <span class="install__or">или</span>
           <button class="install__later">Продолжить в браузере</button>
           <p class="install__warn">${INSTALL_WARN}</p>
@@ -70,6 +131,8 @@
         </div>`;
       setImg($('.install__icon', node), 'Gemini_Generated_Image_x0p916x0p916x0p9-1024');
 
+      bindCopyButtons(node, timers, () => !node);
+
       const tabs = node.querySelectorAll('.install__tab');
       const pick = which => {
         tabs.forEach(t => t.classList.toggle('is-on', t.dataset.tab === which));
@@ -89,7 +152,11 @@
       syncGo();
     }
 
-    function close() { if (node) { node.remove(); node = null; } }
+    function close() {
+      timers.forEach(id => clearTimeout(id));
+      timers.clear();
+      if (node) { node.remove(); node = null; }
+    }
 
     return { open, close, isStandalone };
   })();
@@ -100,15 +167,11 @@
   const STARS = [[.10, .15, 20], [.85, .12, 16], [.92, .25, 12], [.05, .35, 14], [.88, .45, 18], [.12, .60, 16]];
 
   function cardHTML(letter, levelIndex, isVowel, isOpen) {
-    const free = Letters.isFree(letter);
-    const open = isOpen && free;
     const [c1, c2] = pick(isVowel ? V_GRAD : C_GRAD).split('|');
-    const a = open ? 1 : 0.2;
-    const badge = !free ? '<i class="card__lock" aria-hidden="true">🔒</i>'
-                : isVowel ? '<i class="card__sparkle">✦</i>' : '';
-    return `<button class="card${open ? '' : ' is-closed'}${free ? '' : ' is-locked'}" data-letter="${letter}"
+    const a = isOpen ? 1 : 0.2;
+    return `<button class="card${isOpen ? '' : ' is-closed'}" data-letter="${letter}"
         style="--g1:rgba(${c1},${a});--g2:rgba(${c2},${a});--d:${rand(0, 0.3).toFixed(2)}s">
-        ${letter}${badge}</button>`;
+        ${letter}${isVowel ? '<i class="card__sparkle">✦</i>' : ''}</button>`;
   }
 
   function sectionHTML(title, cls, icon, letters, offset, isVowel, passed) {
@@ -141,7 +204,7 @@
     pill.hidden = Install.isStandalone();
     pill.addEventListener('click', () => Install.open());
     $('[data-games]', el).addEventListener('click', () => Router.go('games'));
-    $('[data-about]', el).addEventListener('click', () => Router.go('about'));$('[data-contact]', el).addEventListener('click', (e) => {
+    $('[data-about]', el).addEventListener('click', () => Router.go('about'));$('[data-contact]', el).addEventListener('click', e => {
       e.stopPropagation();
       openContactSheet(scope);
     });
@@ -149,7 +212,6 @@
       const card = e.target.closest('.card');
       if (!card) return;
       const letter = card.dataset.letter;
-      if (!Letters.isFree(letter)) { Router.go('paywall', { reason: 'letter' }); return; }   // демо: буква закрыта
       if (CONFIG.LOCK_LETTERS && card.classList.contains('is-closed')) {
         alert('Буква закрыта. Сначала нужно изучить предыдущие буквы.');
         return;
@@ -159,27 +221,6 @@
   });
 
   /* ---------- Окно «Связаться со мной» ---------- */
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
-    }
-    return Promise.resolve(fallbackCopy(text));
-  }
-
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) {}
-    ta.remove();
-    return ok;
-  }
-
   function openContactSheet(scope) {
     if (document.querySelector('.contact-sheet')) return;
 
@@ -198,24 +239,24 @@
         <div class="contact-sheet__list">
           <div class="contact-row">
             <a class="contact-item" href="https://t.me/uvarovaDefect" target="_blank" rel="noopener noreferrer">
-              <span class="contact-item__label">Telegram</span>
+              <span class="contact-item__label">Telegram:</span>
               <span class="contact-item__value">@uvarovaDefect</span>
             </a>
-            <button type="button" class="contact-copy" data-copy="@uvarovaDefect" aria-label="Скопировать Telegram">Скопировать</button>
+            <button type="button" class="contact-copy" data-copy="@uvarovaDefect" data-copy-mode="icon" aria-label="Скопировать Telegram">${COPY_ICON}</button>
           </div>
           <div class="contact-row">
             <a class="contact-item" href="https://www.instagram.com/defektologuvarova/" target="_blank" rel="noopener noreferrer">
-              <span class="contact-item__label">Instagram</span>
+              <span class="contact-item__label">Instagram:</span>
               <span class="contact-item__value">@defektologuvarova</span>
             </a>
-            <button type="button" class="contact-copy" data-copy="@defektologuvarova" aria-label="Скопировать Instagram">Скопировать</button>
+            <button type="button" class="contact-copy" data-copy="@defektologuvarova" data-copy-mode="icon" aria-label="Скопировать Instagram">${COPY_ICON}</button>
           </div>
           <div class="contact-row">
             <a class="contact-item" href="mailto:uvarovn771@gmail.com">
-              <span class="contact-item__label">Почта</span>
+              <span class="contact-item__label">Почта:</span>
               <span class="contact-item__value">uvarovn771@gmail.com</span>
             </a>
-            <button type="button" class="contact-copy" data-copy="uvarovn771@gmail.com" aria-label="Скопировать почту">Скопировать</button>
+            <button type="button" class="contact-copy" data-copy="uvarovn771@gmail.com" data-copy-mode="icon" aria-label="Скопировать почту">${COPY_ICON}</button>
           </div>
         </div>
       </div>`;
@@ -237,25 +278,9 @@
     };
 
     document.addEventListener('keydown', onKeyDown);
+    bindCopyButtons(sheet, timers, () => closed);
 
     sheet.addEventListener('click', e => {
-      const copyBtn = e.target.closest('[data-copy]');
-      if (copyBtn) {
-        const val = copyBtn.dataset.copy;
-        copyText(val).then(ok => {
-          if (!ok || closed) return;
-          copyBtn.textContent = 'Скопировано';
-          copyBtn.classList.add('is-copied');
-          const id = setTimeout(() => {
-            timers.delete(id);
-            copyBtn.textContent = 'Скопировать';
-            copyBtn.classList.remove('is-copied');
-          }, 1500);
-          timers.add(id);
-        });
-        return;
-      }
-
       if (e.target === sheet || e.target.closest('.contact-sheet__close')) {
         close();
       }

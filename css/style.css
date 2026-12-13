@@ -232,156 +232,133 @@
     .sound-btn, .card__sparkle, .deco-star, .star__in { animation: none; }
   }
 
-
-/* ====================== ДЕМО: замочки ====================== */
-.card__lock { position: absolute; top: 6px; right: 6px; font-style: normal; font-size: 14px; line-height: 1; }
-.hub__card { position: relative; }
-.hub__lock {
-  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%;
-  display: grid; place-items: center; font-style: normal; font-size: 18px;
-  background: rgba(0, 0, 0, .45); box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
-}
-
-/* ====================== ПЕЙВОЛ ====================== */
-.paywall { display: flex; flex-direction: column; background: linear-gradient(160deg, #f2faff 0%, #d9f2ff 45%, #f3e8ff 100%); }
-.paywall .game-back { width: 44px; height: 44px; top: calc(var(--sat) + 16px); }
-.paywall__scroll {
-  flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; text-align: center;
-  padding: calc(var(--sat) + 70px) 22px 20px; -webkit-user-select: text; user-select: text;
-}
-.paywall__icon { display: block; width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 20px; object-fit: cover; background: #e5e5ea; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
-.paywall__title { margin: 0 0 10px; font-size: 26px; font-weight: 900; line-height: 1.15; color: #1c1c1e; }
-.paywall__lead { margin: 0 0 18px; font-size: 16px; line-height: 1.45; color: #3a3a3c; }
-.paywall__card { text-align: left; margin-bottom: 18px; padding: 16px 16px 6px; border-radius: 20px; background: #fff; box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
-.paywall__card h2 { margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--indigo); }
-.paywall__list { margin: 0; padding: 0; list-style: none; }
-.paywall__list li { display: flex; gap: 12px; padding-bottom: 12px; font-size: 15px; line-height: 1.4; color: #3a3a3c; }
-.paywall__list li i { flex: none; width: 28px; font-style: normal; font-size: 22px; line-height: 1.2; text-align: center; }
-.paywall__list b { color: #1c1c1e; }
-.paywall__price { margin-bottom: 8px; }
-.paywall__price small { display: block; font-size: 14px; font-weight: 600; color: #6e6e73; }
-.paywall__price strong { display: block; margin: 2px 0; font-size: 44px; font-weight: 900; line-height: 1.1; color: var(--indigo); }
-.paywall__price span { display: block; font-size: 15px; font-weight: 600; color: #6e6e73; }
-.paywall__foot {
-  flex: none; padding: 12px 20px calc(var(--sab) + 14px);
-  background: rgba(255, 255, 255, .9); box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
-}
-.paywall__cta {
-  display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border-radius: 18px;
-  background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; text-decoration: none;
-  font-size: 18px; font-weight: 800; box-shadow: 0 6px 14px rgba(0, 122, 255, .35);
-  transition: scale .1s;
-}
-.paywall__cta:active { scale: .98; }
-.paywall__skip { display: block; width: 100%; margin-top: 4px; padding: 10px; font-size: 15px; font-weight: 600; color: var(--indigo); }
-.paywall__note {
-  margin: 8px 0 0;
-  font-size: 13px;
-  line-height: 1.4;
-  font-weight: 600;
-  color: #3a3a3c;
-}
-
-/* ====================== ОКНО «СВЯЗАТЬСЯ СО МНОЙ» ====================== */
-.contact-sheet {
-  position: fixed; inset: 0; z-index: 100;
-  display: flex; align-items: flex-end; justify-content: center;
-  background: rgba(20, 20, 50, .5);
-  animation: screenIn .2s ease-out;
-}
-.contact-sheet__card {
-  width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto;
-  background: #fff; border-radius: 28px 28px 0 0;
-  padding: 20px 20px calc(var(--sab) + 22px);
-  box-shadow: 0 -10px 36px rgba(0, 0, 0, .25);
-  animation: sheetUp .3s cubic-bezier(.3, 1.2, .5, 1);
-  -webkit-user-select: text; user-select: text;
-}
-.contact-sheet__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.contact-sheet__title { margin: 0; font-size: 20px; font-weight: 800; color: #1c1c1e; }
-.contact-sheet__close { width: 34px; height: 34px; flex: none; color: #8e8e93; }
-.contact-sheet__lead { margin: 0 0 16px; font-size: 15px; line-height: 1.45; color: #48484a; }
-.contact-sheet__list { display: flex; flex-direction: column; gap: 10px; }
-.contact-row { display: flex; align-items: stretch; gap: 8px; }
-.contact-item {
-  flex: 1; min-width: 0;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 13px 14px; border-radius: 16px;
-  background: #f2f7ff; border: 1px solid rgba(88, 86, 214, .16);
-  text-decoration: none; color: #1c1c1e;
-  transition: transform .12s ease, background-color .15s ease;
-}
-.contact-item:active { transform: scale(.985); background: #e5effe; }
-.contact-item__label { flex: none; font-size: 14px; font-weight: 700; color: var(--indigo); }
-.contact-item__value { font-size: 14px; font-weight: 700; color: #1c1c1e; overflow-wrap: anywhere; text-align: right; }
-.contact-copy {
-  flex: none; padding: 0 12px; border-radius: 14px;
-  background: rgba(88, 86, 214, .1); border: 1px solid rgba(88, 86, 214, .22);
-  color: var(--indigo); font-size: 13px; font-weight: 700;
-  transition: transform .12s ease, background-color .15s ease, color .15s ease;
-}
-.contact-copy:active { transform: scale(.96); }
-.contact-copy.is-copied {
-  background: var(--green); border-color: var(--green); color: #fff;
-}
-
-/* ====================== ОКНО «ДОБАВЬ НА ГЛАВНЫЙ ЭКРАН» ====================== */
-.install-pill {
-  display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 20px;
-  background: #fff; color: var(--indigo); font-size: 14px; font-weight: 700; border: 2px solid rgba(88, 86, 214, .25);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
-}
-.install-pill[hidden] { display: none; }
-.install-pill:active { scale: .96; }
-
-.install { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 20, 50, .55); animation: screenIn .25s; }
-.install__sheet {
-  width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; background: #fff; border-radius: 28px 28px 0 0;
-  padding: 22px 22px calc(var(--sab) + 22px); box-shadow: 0 -10px 40px rgba(0, 0, 0, .3);
-  animation: sheetUp .35s cubic-bezier(.3, 1.2, .5, 1);
-  -webkit-user-select: text; user-select: text;
-}
-.install__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.install__icon { width: 64px; height: 64px; border-radius: 15px; object-fit: cover; flex: none; box-shadow: 0 3px 10px rgba(0, 0, 0, .25); background: #e5e5ea; }
-.install__title { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.2; color: #1c1c1e; }
-.install__lead { margin: 0 0 12px; font-size: 16px; line-height: 1.4; color: #3a3a3c; }
-.install__warn {
-  margin: 0 0 12px; padding: 12px 14px; border-radius: 14px;
-  background: #fff3b0; color: #5c4300; border: 1px solid rgba(255, 204, 0, .65);
-  font-size: 14px; line-height: 1.4; font-weight: 600;
-}
-.install__warn[hidden] { display: none; }
-.install__later {
-  display: flex; align-items: center; justify-content: center;
-  width: 100%; min-height: 48px; margin-bottom: 14px; padding: 11px 18px;
-  border-radius: 999px;
-  background: rgba(0, 122, 255, .12);
-  border: 1px solid rgba(0, 122, 255, .24);
-  color: var(--blue); font-size: 16px; font-weight: 700; line-height: 1.2;
-  transition: transform .12s ease, background-color .15s ease;
-}
-.install__later:active { transform: scale(.98); background: rgba(0, 122, 255, .2); }
-.install__tabs { display: flex; gap: 6px; padding: 4px; margin-bottom: 14px; border-radius: 14px; background: #f2f2f7; }
-.install__tab { flex: 1; height: 38px; border-radius: 11px; font-size: 15px; font-weight: 700; color: #6e6e73; }
-.install__tab.is-on { background: #fff; color: var(--indigo); box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
-.install__steps { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: s; }
-.install__steps[hidden] { display: none; }
-.install__steps li { position: relative; padding: 4px 0 12px 44px; font-size: 16px; line-height: 1.4; color: #1c1c1e; counter-increment: s; }
-.install__steps li::before {
-  content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; font-weight: 800; display: grid; place-items: center;
-}
-.install__steps svg { width: 22px; height: 22px; vertical-align: -5px; color: var(--blue); }
-.install__steps b { font-weight: 800; }
-.install__go { width: 100%; height: 52px; margin-bottom: 8px; border-radius: 16px; background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; font-size: 17px; font-weight: 800; }
-.install__go[hidden] { display: none; }
-.install__or {
-  display: block;
-  text-align: center;
-  margin: 4px 0 12px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #6e6e73;
-}
-@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+  /* ====================== ОКНО «СВЯЗАТЬСЯ СО МНОЙ» ====================== */
+  .contact-sheet {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(20, 20, 50, .5);
+    animation: screenIn .2s ease-out;
+  }
+  .contact-sheet__card {
+    width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto;
+    background: #fff; border-radius: 28px 28px 0 0;
+    padding: 20px 20px calc(var(--sab) + 22px);
+    box-shadow: 0 -10px 36px rgba(0, 0, 0, .25);
+    animation: sheetUp .3s cubic-bezier(.3, 1.2, .5, 1);
+    -webkit-user-select: text; user-select: text;
+  }
+  .contact-sheet__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .contact-sheet__title { margin: 0; font-size: 20px; font-weight: 800; color: #1c1c1e; }
+  .contact-sheet__close { width: 34px; height: 34px; flex: none; color: #8e8e93; }
+  .contact-sheet__lead { margin: 0 0 16px; font-size: 15px; line-height: 1.45; color: #48484a; }
+  .contact-sheet__list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-row { display: flex; align-items: center; gap: 10px; }
+  .contact-item {
+    flex: 1; min-width: 0;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    padding: 12px 14px; border-radius: 16px;
+    background: #f2f7ff; border: 1px solid rgba(88, 86, 214, .16);
+    text-decoration: none; color: #1c1c1e;
+    transition: transform .12s ease, background-color .15s ease;
+  }
+  .contact-item:active { transform: scale(.985); background: #e5effe; }
+  .contact-item__label { font-size: 13px; font-weight: 700; color: var(--indigo); line-height: 1.25; }
+  .contact-item__value {
+    padding-left: 10px;
+    font-size: 15px; font-weight: 700; color: #1c1c1e;
+    overflow-wrap: anywhere; line-height: 1.3;
+  }
+  .contact-copy {
+    flex: none; width: 42px; height: 42px; border-radius: 13px;
+    display: grid; place-items: center;
+    background: rgba(88, 86, 214, .1); border: 1px solid rgba(88, 86, 214, .22);
+    color: var(--indigo);
+    transition: transform .12s ease, background-color .15s ease, color .15s ease;
+  }
+  .contact-copy svg { width: 19px; height: 19px; }
+  .contact-copy:active { transform: scale(.96); }
+  .contact-copy.is-copied {
+    background: var(--green); border-color: var(--green); color: #fff;
+  }
+  
+  
+  /* ====================== ОКНО «ДОБАВЬ НА ГЛАВНЫЙ ЭКРАН» ====================== */
+  .install-pill {
+    display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 20px;
+    background: #fff; color: var(--indigo); font-size: 14px; font-weight: 700; border: 2px solid rgba(88, 86, 214, .25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+  }
+  .install-pill[hidden] { display: none; }
+  .install-pill:active { scale: .96; }
+  
+  .install { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 20, 50, .55); animation: screenIn .25s; }
+  .install__sheet {
+    width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; background: #fff; border-radius: 28px 28px 0 0;
+    padding: 22px 22px calc(var(--sab) + 22px); box-shadow: 0 -10px 40px rgba(0, 0, 0, .3);
+    animation: sheetUp .35s cubic-bezier(.3, 1.2, .5, 1);
+    -webkit-user-select: text; user-select: text;
+  }
+  .install__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .install__icon { width: 64px; height: 64px; border-radius: 15px; object-fit: cover; flex: none; box-shadow: 0 3px 10px rgba(0, 0, 0, .25); background: #e5e5ea; }
+  .install__title { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.2; color: #1c1c1e; }
+  .install__lead { margin: 0 0 12px; font-size: 16px; line-height: 1.4; color: #3a3a3c; }
+  .install__save {
+    margin: 0 0 12px; padding: 12px 14px; border-radius: 16px;
+    background: #f2f7ff; border: 1px solid rgba(88, 86, 214, .22);
+  }
+  .install__save-title { margin: 0 0 4px; font-size: 14px; font-weight: 800; color: var(--indigo); }
+  .install__save-text { margin: 0 0 10px; font-size: 13px; line-height: 1.4; color: #3a3a3c; }
+  .install__link-box { display: flex; flex-direction: column; gap: 8px; }
+  .install__link-url {
+    width: 100%; padding: 10px 12px; border-radius: 12px;
+    background: #fff; border: 1px solid rgba(0, 0, 0, .12);
+    font-size: 13px; font-weight: 600; color: #1c1c1e;
+    line-height: 1.35; overflow-wrap: anywhere;
+  }
+  .install__copy-btn {
+    width: 100%; height: 42px; padding: 0 14px; border-radius: 12px;
+    background: var(--indigo); color: #fff; font-size: 14px; font-weight: 700;
+    transition: transform .12s ease, background-color .15s ease;
+  }
+  .install__copy-btn:active { transform: scale(.98); }
+  .install__copy-btn.is-copied { background: var(--green); }
+  .install__warn {
+    margin: 0 0 12px; padding: 12px 14px; border-radius: 14px;
+    background: #fff3b0; color: #5c4300; border: 1px solid rgba(255, 204, 0, .65);
+    font-size: 14px; line-height: 1.4; font-weight: 600;
+  }
+  .install__warn[hidden] { display: none; }
+  .install__later {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 48px; margin-bottom: 14px; padding: 11px 18px;
+    border-radius: 999px;
+    background: rgba(0, 122, 255, .12);
+    border: 1px solid rgba(0, 122, 255, .24);
+    color: var(--blue); font-size: 16px; font-weight: 700; line-height: 1.2;
+    transition: transform .12s ease, background-color .15s ease;
+  }
+  .install__later:active { transform: scale(.98); background: rgba(0, 122, 255, .2); }
+  .install__tabs { display: flex; gap: 6px; padding: 4px; margin-bottom: 14px; border-radius: 14px; background: #f2f2f7; }
+  .install__tab { flex: 1; height: 38px; border-radius: 11px; font-size: 15px; font-weight: 700; color: #6e6e73; }
+  .install__tab.is-on { background: #fff; color: var(--indigo); box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+  .install__steps { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: s; }
+  .install__steps[hidden] { display: none; }
+  .install__steps li { position: relative; padding: 4px 0 12px 44px; font-size: 16px; line-height: 1.4; color: #1c1c1e; counter-increment: s; }
+  .install__steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; font-weight: 800; display: grid; place-items: center;
+  }
+  .install__steps svg { width: 22px; height: 22px; vertical-align: -5px; color: var(--blue); }
+  .install__steps b { font-weight: 800; }
+  .install__go { width: 100%; height: 52px; margin-bottom: 8px; border-radius: 16px; background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; font-size: 17px; font-weight: 800; }
+  .install__go[hidden] { display: none; }
+  .install__or {
+    display: block;
+    text-align: center;
+    margin: 4px 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #6e6e73;
+  }
+  @keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
