@@ -29,7 +29,7 @@
     addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; syncGo(); });
     addEventListener('appinstalled', () => close());
 
-    const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+    const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0 1-1h-1"/></svg>';
 
     function syncGo() {
       if (!node) return;
@@ -78,8 +78,7 @@
       tabs.forEach(t => t.addEventListener('click', () => pick(t.dataset.tab)));
       pick(isAndroid ? 'android' : 'ios');
 
-      $('.install__later', node).addEventListener('click', close);
-      $('.install__go', node).addEventListener('click', async () => {
+      $('.install__later', node).addEventListener('click', close);$('.install__go', node).addEventListener('click', async () => {
         if (!deferred) return;
         deferred.prompt();
         try { await deferred.userChoice; } catch (e) {}
@@ -118,11 +117,11 @@
       <div class="grid">${letters.map((L, i) => cardHTML(L, offset + i, isVowel, passed.has(offset + i))).join('')}</div>`;
   }
 
-  Router.register('alphabet', (el) => {
+  Router.register('alphabet', (el, _, scope) => {
     const passed = new Set(Progress.get());
     el.classList.add('alpha');
     el.innerHTML = `
-      ${STARS.map(([x, y, s], i) => `<span class="deco-star" style="left:${x * 100}%;top:${y * 100}%;font-size:${s}px;animation-delay:${(i * 0.35).toFixed(2)}s">★</span>`).join('')}
+      ${STARS.map(([x, y, s], i) => `<span class="deco-star" style="left:${x * 100}\%;top:${y * 100}%;font-size:${s}px;animation-delay:${(i * 0.35).toFixed(2)}s">★</span>`).join('')}
       <header class="alpha__bar">
         <button class="install-pill" data-install hidden>📲 На главный экран</button>
         <button class="btn-games" data-games>${ICON.game}<span>Мини-игры</span></button>
@@ -131,13 +130,21 @@
         ${sectionHTML('Гласные', 'sec--v', ICON.heart, Letters.vowels, 0, true, passed)}
         ${sectionHTML('Согласные', 'sec--c', ICON.bolt, Letters.consonants, Letters.vowels.length, false, passed)}
       </div>
-      <footer class="alpha__foot"><button class="about-link" data-about>О методике</button></footer>`;
+      <footer class="alpha__foot">
+        <div class="alpha__foot-links">
+          <button type="button" class="about-link" data-about>О методике</button>
+          <button type="button" class="about-link" data-contact>Связаться со мной</button>
+        </div>
+      </footer>`;
 
     const pill = $('[data-install]', el);
     pill.hidden = Install.isStandalone();
     pill.addEventListener('click', () => Install.open());
     $('[data-games]', el).addEventListener('click', () => Router.go('games'));
-    $('[data-about]', el).addEventListener('click', () => Router.go('about'));
+    $('[data-about]', el).addEventListener('click', () => Router.go('about'));$('[data-contact]', el).addEventListener('click', (e) => {
+      e.stopPropagation();
+      openContactSheet(scope);
+    });
     el.addEventListener('click', e => {
       const card = e.target.closest('.card');
       if (!card) return;
@@ -150,6 +157,113 @@
       Router.go('letter', { letter });
     });
   });
+
+  /* ---------- Окно «Связаться со мной» ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  function openContactSheet(scope) {
+    if (document.querySelector('.contact-sheet')) return;
+
+    const sheet = document.createElement('div');
+    sheet.className = 'contact-sheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'contact-title');
+    sheet.innerHTML = `
+      <div class="contact-sheet__card">
+        <div class="contact-sheet__top">
+          <h2 class="contact-sheet__title" id="contact-title">Связаться со мной</h2>
+          <button type="button" class="icon-btn contact-sheet__close" aria-label="Закрыть">${ICON.close}</button>
+        </div>
+        <p class="contact-sheet__lead">Если у вас есть вопросы по занятиям или методике, напишите мне в удобном мессенджере или на почту — буду рада помочь.</p>
+        <div class="contact-sheet__list">
+          <div class="contact-row">
+            <a class="contact-item" href="https://t.me/uvarovaDefect" target="_blank" rel="noopener noreferrer">
+              <span class="contact-item__label">Telegram</span>
+              <span class="contact-item__value">@uvarovaDefect</span>
+            </a>
+            <button type="button" class="contact-copy" data-copy="@uvarovaDefect" aria-label="Скопировать Telegram">Скопировать</button>
+          </div>
+          <div class="contact-row">
+            <a class="contact-item" href="https://www.instagram.com/defektologuvarova/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-item__label">Instagram</span>
+              <span class="contact-item__value">@defektologuvarova</span>
+            </a>
+            <button type="button" class="contact-copy" data-copy="@defektologuvarova" aria-label="Скопировать Instagram">Скопировать</button>
+          </div>
+          <div class="contact-row">
+            <a class="contact-item" href="mailto:uvarovn771@gmail.com">
+              <span class="contact-item__label">Почта</span>
+              <span class="contact-item__value">uvarovn771@gmail.com</span>
+            </a>
+            <button type="button" class="contact-copy" data-copy="uvarovn771@gmail.com" aria-label="Скопировать почту">Скопировать</button>
+          </div>
+        </div>
+      </div>`;
+
+    const timers = new Set();
+    let closed = false;
+
+    const onKeyDown = e => {
+      if (e.key === 'Escape') close();
+    };
+
+    const close = () => {
+      if (closed) return;
+      closed = true;
+      timers.forEach(id => clearTimeout(id));
+      timers.clear();
+      document.removeEventListener('keydown', onKeyDown);
+      sheet.remove();
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+
+    sheet.addEventListener('click', e => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const val = copyBtn.dataset.copy;
+        copyText(val).then(ok => {
+          if (!ok || closed) return;
+          copyBtn.textContent = 'Скопировано';
+          copyBtn.classList.add('is-copied');
+          const id = setTimeout(() => {
+            timers.delete(id);
+            copyBtn.textContent = 'Скопировать';
+            copyBtn.classList.remove('is-copied');
+          }, 1500);
+          timers.add(id);
+        });
+        return;
+      }
+
+      if (e.target === sheet || e.target.closest('.contact-sheet__close')) {
+        close();
+      }
+    });
+
+    if (scope && scope.onDispose) scope.onDispose(close);
+    document.body.appendChild(sheet);
+  }
 
   /* ---------- О методике ---------- */
   Router.register('about', (el, _, scope) => {

@@ -78,8 +78,9 @@
   .btn-games svg { width: 26px; height: 26px; }
   .btn-games:active { scale: .96; }
   .alpha__scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 20px; margin-top: 4px; }
-  .alpha__foot { flex: none; text-align: center; padding: 10px 0 calc(var(--sab) + 20px); }
-  .about-link { color: #5856d6; font-size: 14px; text-decoration: underline; padding: 6px 12px; }
+  .alpha__foot { position: relative; z-index: 5; flex: none; text-align: center; padding: 10px 16px calc(var(--sab) + 20px); }
+  .alpha__foot-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; }
+  .about-link { position: relative; z-index: 5; color: #5856d6; font-size: 14px; text-decoration: underline; padding: 6px 8px; }
   
   .sec {
     position: relative; display: flex; align-items: center; gap: 12px; height: 40px; margin: 10px 20px 0; padding: 0 16px;
@@ -280,6 +281,50 @@
   font-weight: 600;
   color: #3a3a3c;
 }
+
+/* ====================== ОКНО «СВЯЗАТЬСЯ СО МНОЙ» ====================== */
+.contact-sheet {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(20, 20, 50, .5);
+  animation: screenIn .2s ease-out;
+}
+.contact-sheet__card {
+  width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto;
+  background: #fff; border-radius: 28px 28px 0 0;
+  padding: 20px 20px calc(var(--sab) + 22px);
+  box-shadow: 0 -10px 36px rgba(0, 0, 0, .25);
+  animation: sheetUp .3s cubic-bezier(.3, 1.2, .5, 1);
+  -webkit-user-select: text; user-select: text;
+}
+.contact-sheet__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.contact-sheet__title { margin: 0; font-size: 20px; font-weight: 800; color: #1c1c1e; }
+.contact-sheet__close { width: 34px; height: 34px; flex: none; color: #8e8e93; }
+.contact-sheet__lead { margin: 0 0 16px; font-size: 15px; line-height: 1.45; color: #48484a; }
+.contact-sheet__list { display: flex; flex-direction: column; gap: 10px; }
+.contact-row { display: flex; align-items: stretch; gap: 8px; }
+.contact-item {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 14px; border-radius: 16px;
+  background: #f2f7ff; border: 1px solid rgba(88, 86, 214, .16);
+  text-decoration: none; color: #1c1c1e;
+  transition: transform .12s ease, background-color .15s ease;
+}
+.contact-item:active { transform: scale(.985); background: #e5effe; }
+.contact-item__label { flex: none; font-size: 14px; font-weight: 700; color: var(--indigo); }
+.contact-item__value { font-size: 14px; font-weight: 700; color: #1c1c1e; overflow-wrap: anywhere; text-align: right; }
+.contact-copy {
+  flex: none; padding: 0 12px; border-radius: 14px;
+  background: rgba(88, 86, 214, .1); border: 1px solid rgba(88, 86, 214, .22);
+  color: var(--indigo); font-size: 13px; font-weight: 700;
+  transition: transform .12s ease, background-color .15s ease, color .15s ease;
+}
+.contact-copy:active { transform: scale(.96); }
+.contact-copy.is-copied {
+  background: var(--green); border-color: var(--green); color: #fff;
+}
+
 /* ====================== ОКНО «ДОБАВЬ НА ГЛАВНЫЙ ЭКРАН» ====================== */
 .install-pill {
   display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 20px;
